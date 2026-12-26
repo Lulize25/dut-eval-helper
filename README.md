@@ -4,6 +4,8 @@
 
 > 评教结果代表你本人的真实评价。请自行在配置页确定每道题的选项与教学建议，本扩展不会替你生成或臆造评价内容。
 
+**快速下载**：[最新版安装包（Releases）](https://github.com/Lulize25/dut-eval-helper/releases/latest) · [Chrome/Edge 版](https://github.com/Lulize25/dut-eval-helper/releases/download/v1.0.2/dut-eval-helper-chromium.zip) · [Firefox 版](https://github.com/Lulize25/dut-eval-helper/releases/download/v1.0.2/dut-eval-helper-firefox.zip)
+
 ## 功能特性
 
 - **课程/教师粒度勾选**：在「按任务评教」页自动读取当前选中学期内未完成课程与可评教教师，按课程卡片展示，支持整课选择或单选教师
