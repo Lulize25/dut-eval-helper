@@ -16,7 +16,7 @@
 
 ## 支持的浏览器
 
-支持 Chrome、Edge、Brave、Opera 等 Chromium 系浏览器（Manifest V3）。安装时加载 `dist/chromium` 目录，或直接使用 `dut-eval-helper-chromium.zip` 即可。
+支持 Chrome、Edge、Brave、Opera 等 Chromium 系浏览器（Manifest V3）。安装时加载 `dist/chromium` 目录，或下载 `dut-eval-helper-chromium.zip` 解压后加载。
 
 ## 安装教程
 
@@ -31,8 +31,8 @@
   <img width="1000" alt="Edge浏览器" src="https://github.com/user-attachments/assets/859f88c6-4495-4710-b564-8003d775d0fb" /><br>
   Edge浏览器
 </p>
-4. 点击 **加载已解压的扩展程序**，选择解压后的目录（如`D:\dut-eval-helper-chromium`）
-5. 浏览器工具栏「插件」中出现蓝底白字「评」图标即安装成功；可将其固定到工具栏
+3. 点击 **加载已解压的扩展程序**，选择解压后的目录（如`D:\dut-eval-helper-chromium`）
+4. 浏览器工具栏「插件」中出现蓝底白字「评」图标即安装成功；可将其固定到工具栏
 <table>
   <tr>
     <td align="center">
@@ -84,7 +84,7 @@ node build.mjs
 1. 打开配置页顶部的 **打开悬浮面板** 开关，评教页右下角出现的悬浮框
 2. 悬浮框内按课程卡片列出未完成课程与教师，可点「整课选择」或单独勾选教师
 3. 点击 **开始批量执行**，在确认窗口核对份数、倒计时与教学建议后点 **确认开始**
-4. 执行中悬浮框中逐条记录执行日志并短暂，可供检查运行状态
+4. 执行中悬浮框中逐条记录执行日志并自动滚到底部，可供检查运行状态
 5. 执行结束后停留在日志视图，可点 **继续执行** 处理剩余已勾选教师，或点 **返回课程列表** 重新勾选
 
 ### 文件路径速查
