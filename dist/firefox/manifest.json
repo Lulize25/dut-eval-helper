@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "DUT评教助手",
+  "version": "1.0.2",
+  "description": "按自定义答案表批量完成大连理工大学学生端评教，支持逐次勾选课程、倒计时确认与中止。",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://jxgl.dlut.edu.cn/*"
+  ],
+  "background": {
+    "scripts": [
+      "compat.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "DUT评教助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://jxgl.dlut.edu.cn/evaluation-student-frontend/*"
+      ],
+      "js": [
+        "compat.js",
+        "config.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dut-eval-helper@dlut.edu.cn",
+      "strict_min_version": "109.0"
+    }
+  }
+}
