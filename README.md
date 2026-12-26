@@ -28,18 +28,15 @@
 
 1. 从 Releases 下载 `dut-eval-helper-chromium.zip` 并解压；或直接下载本仓库的 `dist/chromium` 目录
 2. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启右上角 **开发者模式**（Edge在左下角）
-<table>
-  <tr>
-    <td align="center">
-      <img width="460" alt="Google浏览器" src="https://github.com/user-attachments/assets/63088050-fb22-455f-ba20-3c0bde7f260c" /><br>
-      Google浏览器
-    </td>
-    <td align="center">
-      <img width="460" alt="Edge浏览器" src="https://github.com/user-attachments/assets/859f88c6-4495-4710-b564-8003d775d0fb" /><br>
-      Edge浏览器
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="1000" alt="Google浏览器" src="https://github.com/user-attachments/assets/63088050-fb22-455f-ba20-3c0bde7f260c" /><br>
+  Google浏览器
+</p>
+
+<p align="center">
+  <img width="1000" alt="Edge浏览器" src="https://github.com/user-attachments/assets/859f88c6-4495-4710-b564-8003d775d0fb" /><br>
+  Edge浏览器
+</p>
 4. 点击 **加载已解压的扩展程序**，选择解压后的目录（如`D:\dut-eval-helper-chromium`）
 5. 浏览器工具栏「插件」中出现蓝底白字「评」图标即安装成功；可将其固定到工具栏
 <table>
