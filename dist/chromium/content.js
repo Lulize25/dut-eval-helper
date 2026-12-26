@@ -798,7 +798,7 @@
 
   /* ---------- 消息与初始化 ---------- */
 
-  EXT.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || !msg.type) return;
     if (msg.type === "PING") {
       sendResponse({ ok: true, panelVisible: state.panelVisible });

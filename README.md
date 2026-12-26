@@ -4,7 +4,7 @@
 
 > 评教结果代表你本人的真实评价。请自行在配置页确定每道题的选项与教学建议，本扩展不会替你生成或臆造评价内容。
 
-**快速下载**：[最新版安装包（Releases）](https://github.com/Lulize25/dut-eval-helper/releases/latest) · [Chrome/Edge 版](https://github.com/Lulize25/dut-eval-helper/releases/download/v1.0.2/dut-eval-helper-chromium.zip) · [Firefox 版](https://github.com/Lulize25/dut-eval-helper/releases/download/v1.0.2/dut-eval-helper-firefox.zip)
+**快速下载**：[最新版安装包（Releases）](https://github.com/Lulize25/dut-eval-helper/releases/latest) · [Chrome/Edge 版](https://github.com/Lulize25/dut-eval-helper/releases/download/v1.0.2/dut-eval-helper-chromium.zip)
 
 ## 功能特性
 
@@ -19,8 +19,7 @@
 | 浏览器 | 支持情况 | 安装方式 |
 |---|---|---|
 | Chrome / Edge / Brave / Opera 等 Chromium 系 | 支持（Manifest V3） | 加载 `dist/chromium` 目录或 `dut-eval-helper-chromium.zip` |
-| Firefox 109+（建议 121+） | 支持（Manifest V3，已适配后台脚本与 API 兼容层） | 加载 `dist/firefox` 目录，或通过 `about:debugging` 载入临时附加组件 |
-| Safari | 不支持 | 扩展 API 不兼容，暂不适配 |
+| Firefox / Safari | 不支持 | 扩展 API 不兼容，暂不适配 |
 
 ## 安装教程
 
@@ -53,15 +52,6 @@
 </table>
 
 
-### Firefox
-
-1. 下载 `dut-eval-helper-firefox.zip` 并解压至 `dist/firefox` 目录
-2. 地址栏输入 `about:debugging#/runtime/this-firefox`
-3. 点击 **载入临时附加组件**，选择 `dist/firefox/manifest.json`
-4. 点击工具栏「评」图标打开配置页
-
-> 说明：未签名的 Firefox 扩展无法通过附加组件商店正式安装，使用「载入临时附加组件」时，每次重启 Firefox 后需重新载入一次。
-
 ### 从源码构建
 
 需要 Node.js 16+：
@@ -70,7 +60,7 @@
 node build.mjs
 ```
 
-会在 `dist/` 下生成 `chromium/`、`firefox/` 两个目录及对应的两个 zip 压缩包。
+会在 `dist/` 下生成 `chromium/` 目录及 `dut-eval-helper-chromium.zip` 压缩包。
 
 ## 使用教程
 
@@ -106,13 +96,11 @@ node build.mjs
 
 - 根目录即 Chromium 版扩展源码，可直接用于「加载已解压的扩展程序」
 - `dist/chromium/` 与 `dist/dut-eval-helper-chromium.zip`：Chrome / Edge 发行包
-- `dist/firefox/` 与 `dist/dut-eval-helper-firefox.zip`：Firefox 发行包
 - `config.js`：默认答案表与配置读写
 - `content.js`：悬浮面板、课程读取、问卷填写与批量执行
 - `popup.html/css/js`：工具栏配置页
 - `background.js`：给已打开标签页补注入内容脚本
-- `compat.js`：跨浏览器 API 兼容层（`browser.*` / `chrome.*`）
-- `build.mjs`：多浏览器打包脚本
+- `build.mjs`：打包脚本
 
 
 

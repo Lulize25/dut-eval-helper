@@ -33,15 +33,13 @@ const DLUT_EVAL_DEFAULTS = {
 };
 
 /**
- * 读取合并后的配置（EXT.storage.sync 覆盖默认值）
+ * 读取合并后的配置（chrome.storage.sync 覆盖默认值）
  */
 async function loadEvalConfig() {
   let stored = {};
   try {
-    if (typeof EXT !== "undefined" && EXT.storage && EXT.storage.sync) {
-      const res = await EXT.storage.sync.get("dlutEvalConfig");
-      stored = res.dlutEvalConfig || {};
-    }
+    const res = await chrome.storage.sync.get("dlutEvalConfig");
+    stored = res.dlutEvalConfig || {};
   } catch (_) {}
   const cfg = {
     ...DLUT_EVAL_DEFAULTS,
@@ -66,7 +64,5 @@ async function loadEvalConfig() {
 }
 
 async function saveEvalConfig(config) {
-  if (typeof EXT !== "undefined" && EXT.storage && EXT.storage.sync) {
-    await EXT.storage.sync.set({ dlutEvalConfig: config });
-  }
+  await chrome.storage.sync.set({ dlutEvalConfig: config });
 }

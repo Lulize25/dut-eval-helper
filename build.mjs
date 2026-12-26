@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
- * DUT评教助手 - 多浏览器构建脚本
+ * DUT评教助手 - 打包脚本
  *
- * 生成两份可直接加载的扩展目录与 zip 包：
+ * 生成可直接加载的扩展目录与 zip 包：
  *   dist/chromium/ + dist/dut-eval-helper-chromium.zip   Chrome / Edge / Brave 等 Chromium 系
- *   dist/firefox/  + dist/dut-eval-helper-firefox.zip    Firefox (Manifest V3)
  *
  * 用法：node build.mjs
  */
@@ -18,7 +17,6 @@ const DIST = path.join(ROOT, "dist");
 
 const FILES = [
   "manifest.json",
-  "compat.js",
   "config.js",
   "content.js",
   "background.js",
@@ -36,12 +34,11 @@ function resetDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
-function copyFiles(targetDir, overrides = {}) {
+function copyFiles(targetDir) {
   for (const name of FILES) {
     const src = path.join(ROOT, name);
     if (!fs.existsSync(src)) throw new Error("缺少源文件: " + name);
-    const content = overrides[name] ?? fs.readFileSync(src);
-    fs.writeFileSync(path.join(targetDir, name), content);
+    fs.writeFileSync(path.join(targetDir, name), fs.readFileSync(src));
   }
 }
 
@@ -63,37 +60,13 @@ function main() {
   resetDir(chromiumDir);
   copyFiles(chromiumDir);
 
-  const firefoxDir = path.join(DIST, "firefox");
-  resetDir(firefoxDir);
-  const base = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
-  const firefoxManifest = {
-    ...base,
-    // Firefox MV3 不支持 service_worker，使用 scripts（event page）
-    background: { scripts: ["compat.js", "background.js"] },
-    browser_specific_settings: {
-      gecko: {
-        id: "dut-eval-helper@dlut.edu.cn",
-        strict_min_version: "109.0"
-      }
-    }
-  };
-  copyFiles(firefoxDir, {
-    "manifest.json": Buffer.from(JSON.stringify(firefoxManifest, null, 2) + "\n", "utf8")
-  });
-
   const chromiumZip = path.join(DIST, "dut-eval-helper-chromium.zip");
-  const firefoxZip = path.join(DIST, "dut-eval-helper-firefox.zip");
-  for (const [f] of [[chromiumZip], [firefoxZip]]) {
-    if (fs.existsSync(f)) fs.rmSync(f);
-  }
+  if (fs.existsSync(chromiumZip)) fs.rmSync(chromiumZip);
   zipDir(chromiumDir, chromiumZip);
-  zipDir(firefoxDir, firefoxZip);
 
   console.log("构建完成：");
   console.log("  Chromium 目录:", path.relative(ROOT, chromiumDir));
   console.log("  Chromium 压缩包:", path.relative(ROOT, chromiumZip));
-  console.log("  Firefox 目录:", path.relative(ROOT, firefoxDir));
-  console.log("  Firefox 压缩包:", path.relative(ROOT, firefoxZip));
 }
 
 main();

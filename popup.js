@@ -105,20 +105,20 @@ function applyConfig(config) {
 
 async function sendToCurrentTab(message) {
   // 从悬浮框点「配置」会在新标签页打开本页，此时需定位真正的评教页标签
-  const tabs = await EXT.tabs.query({ url: "http://jxgl.dlut.edu.cn/evaluation-student-frontend/*" });
+  const tabs = await chrome.tabs.query({ url: "http://jxgl.dlut.edu.cn/evaluation-student-frontend/*" });
   const tab = tabs.find((t) => t.url && t.url.includes("#/byTask")) || tabs[0];
   if (!tab) throw new Error("请先打开评教系统页面");
   try {
-    await EXT.tabs.sendMessage(tab.id, { type: "PING" });
+    await chrome.tabs.sendMessage(tab.id, { type: "PING" });
   } catch (_) {
     // 旧标签页在扩展加载前已打开：补注入内容脚本，无需手动刷新
-    await EXT.scripting.executeScript({
+    await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      files: ["compat.js", "config.js", "content.js"]
+      files: ["config.js", "content.js"]
     });
     await new Promise((r) => setTimeout(r, 300));
   }
-  return EXT.tabs.sendMessage(tab.id, message);
+  return chrome.tabs.sendMessage(tab.id, message);
 }
 
 let saveTimer = null;
@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   systemMask.addEventListener("click", (e) => { if (e.target === systemMask) closeSystemMask(); });
   $("system-ok").addEventListener("click", () => {
     closeSystemMask();
-    EXT.tabs.create({ url: "http://jxgl.dlut.edu.cn/student/home" });
+    chrome.tabs.create({ url: "http://jxgl.dlut.edu.cn/student/home" });
   });
 
   PARAM_FIELDS.forEach((f) => {
