@@ -16,14 +16,9 @@
 
 ## 支持的浏览器
 
-| 浏览器 | 支持情况 | 安装方式 |
-|---|---|---|
-| Chrome / Edge / Brave / Opera 等 Chromium 系 | 支持（Manifest V3） | 加载 `dist/chromium` 目录或 `dut-eval-helper-chromium.zip` |
-| Firefox / Safari | 不支持 | 扩展 API 不兼容，暂不适配 |
+支持 Chrome、Edge、Brave、Opera 等 Chromium 系浏览器（Manifest V3）。安装时加载 `dist/chromium` 目录，或直接使用 `dut-eval-helper-chromium.zip` 即可。
 
 ## 安装教程
-
-### Chrome / Edge
 
 1. 从 Releases 下载 `dut-eval-helper-chromium.zip` 并解压；或直接下载本仓库的 `dist/chromium` 目录
 2. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启右上角 **开发者模式**（Edge在左下角）
